@@ -53,18 +53,3 @@ print(plan.occupancy_margin())
 | Figs. 5–6 | baselines_proposed.csv, baselines_milp.csv and baselines_convex.csv | baseline_comparison and plot_baselines |
 | Table VI and Figs. 7–12 | tracking_summary.csv and tracking/*.npz | archive, verify_results and tracking |
 
-## Optional new runs
-
-These can be expensive. Generated files go to `output/`. Each invocation replaces the corresponding output CSV. The archived results remain unchanged.
-
-```sh
-python -m experiments.ordering_comparison -N 10 --cases 1
-python -m experiments.pggo_sensitivity -N 10 --cases 1
-python -m experiments.baseline_comparison proposed --paper
-python -m experiments.baseline_comparison milp --paper
-python -m experiments.baseline_comparison convex --paper
-python -m experiments.tracking intersection -N 10 --paper-plan
-python -m experiments.tracking roundabout -N 10 --paper-plan
-```
-
-The baseline option `--paper` selects all reported weights for each fleet size in a single invocation. Use `-N` and `--cases` for smaller subsets. The tracking option `--paper-plan` reruns the controller from a saved plan. Omitting it plans the same scenario again; the results can then differ from Table VI in the last digits.
