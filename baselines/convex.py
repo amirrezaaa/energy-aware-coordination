@@ -1,12 +1,4 @@
-"""Convex baseline: hierarchical SOCP of Pan et al., adapted to this problem.
 
-The kinetic energy E(s) of each vehicle is the state and travel time enters through a
-second-order cone. The first problem ignores the lateral conflicts and gives the crossing
-order; the second one solves for the motion with that order fixed.
-
-The time relaxation is usually not tight here, so the result is a relaxation benchmark. Its physical
-precedence margins require a separate check (see the discussion in Section VI-D).
-"""
 import math
 import time
 import warnings
@@ -21,10 +13,7 @@ SPACING = 1.0       # largest grid step [m]
 
 
 def solve(scenario, lam, solver="MOSEK"):
-    """Returns T, E, the crossing order and the solution on the spatial grid.
 
-    Use free-flow times if the first solve fails. A failed second solve raises cp.SolverError.
-    """
     start = time.perf_counter()
     pairs = _conflict_pairs(scenario)
     grids = _grids(scenario, pairs)
@@ -68,7 +57,7 @@ def _conflict_pairs(scenario):
 
 
 def _grids(scenario, pairs):
-    """Conflict boundaries plus intermediate points, at most SPACING apart."""
+    
     grids = []
     for v, length in enumerate(scenario.lengths):
         points = {0.0, _key(length)}
@@ -95,7 +84,7 @@ def _index(grid, s):
 
 
 def _solve_socp(scenario, lam, grids, pairs, solver, leader):
-    """leader((i, j)) returns the vehicle that crosses first, or None if this is left open."""
+   
     n, masses, kappas = scenario.n, scenario.masses, scenario.kappas
     E, t, drive, brake, zeta, gain = [], [], [], [], [], []
     rho1, rho2 = [], []
@@ -159,8 +148,7 @@ def _solve_socp(scenario, lam, grids, pairs, solver, leader):
 
 
 def _crossing_order(scenario, t, grids, pairs):
-    """Steps 1-5 of Pan et al.: sort by entry time, then swap neighbours that do not conflict
-    and leave in the opposite order."""
+
     n = scenario.n
     entry, leave = np.full(n, np.inf), np.zeros(n)
     conflicting = set()
@@ -195,7 +183,7 @@ def _energy(scenario, grids, kinetic_energy):
     return float(total)
 
 def physical_violations(grids, kinetic, masses, pairs, order):
-    """Count precedence violations using motion reconstructed from energy on the spatial grid."""
+ 
     rank = {vehicle: k for k, vehicle in enumerate(order)}
     times = []
     for grid, energy, mass in zip(grids, kinetic, masses):
