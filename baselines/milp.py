@@ -1,8 +1,4 @@
-"""MILP baseline: hierarchical coordination of Chalaki and Malikopoulos, adapted to this problem.
 
-Upper level: arrival times at the conflict boundaries that minimise the makespan (HiGHS).
-Lower level: minimum-effort speed profile between consecutive boundaries.
-"""
 import time
 
 import numpy as np
@@ -16,11 +12,7 @@ BRAKE = -A_MIN
 
 
 def solve(scenario, headway=0.0, time_limit=600.0, dt=0.05):
-    """Schedule all vehicles and reconstruct their speed profiles.
-
-    Returns a dict with T, E, the solver status and the profiles. T and E are None if no
-    schedule was found within the time limit.
-    """
+ 
     n, lengths = scenario.n, scenario.lengths
 
     points = [{0.0, L} for L in lengths]
@@ -94,7 +86,7 @@ def solve(scenario, headway=0.0, time_limit=600.0, dt=0.05):
 
 
 def _boundary_speeds(s, length):
-    """v_max at the interior points, unless the ramp from or to rest is too short for it."""
+  
     return np.minimum.reduce([np.full(len(s), V_MAX), np.sqrt(2 * A_MAX * s),
                               np.sqrt(2 * BRAKE * np.maximum(length - s, 0.0))])
 
@@ -141,7 +133,7 @@ def _unique_times(t, T):
 
 
 def _segment_profile(T, L, v0, v1, dt):
-    """Minimise 1/2 int a^2 dt with v piecewise linear in time, distance L and duration T."""
+
     a, b = A_MAX, BRAKE
     shortest, longest = _travel_time_bounds(L, v0, v1)
     if not shortest - 1e-6 <= T <= longest + 1e-6:
