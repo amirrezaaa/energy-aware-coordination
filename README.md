@@ -24,7 +24,7 @@ python -m pytest -q
 python -m experiments.example -N 10 --case 1 --no-search
 ```
 
-New SOCP runs use MOSEK by default and require a valid licence. The tests do not require a solver licence. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for units, run provenance, solver limitations and numerical differences.
+
 
 ## Run the planner
 
