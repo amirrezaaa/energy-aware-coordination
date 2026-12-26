@@ -1,0 +1,10 @@
+numpy>=2.0
+scipy>=1.13
+pytest>=7.4
+pandas
+matplotlib
+# baselines
+cvxpy
+osqp>=1.0
+clarabel
+mosek
